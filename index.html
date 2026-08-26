@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ember is the incident command center for engineering teams — paging, timelines, stakeholder updates, and postmortems in one place."
+    />
+    <title>Ember — Incident Command for Engineering Teams</title>
+    <script>
+      ;(function () {
+        try {
+          var t = localStorage.getItem('ember-theme') || 'system'
+          var dark =
+            t === 'dark' ||
+            (t === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) document.documentElement.classList.add('dark')
+          var accents = {
+            ember: ['#ff6b3d', '#ee4d14', '#c93d0e'],
+            crimson: ['#e5484d', '#cd2b31', '#ab2328'],
+            amber: ['#f5a623', '#db8c00', '#b36f00'],
+            teal: ['#2ab3a6', '#128a7f', '#0c6b63'],
+            violet: ['#7a5af8', '#6544e8', '#5234c4'],
+          }
+          var a = accents[localStorage.getItem('ember-accent')]
+          if (a) {
+            var s = document.documentElement.style
+            s.setProperty('--brand-500', a[0])
+            s.setProperty('--brand-600', a[1])
+            s.setProperty('--brand-700', a[2])
+          }
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

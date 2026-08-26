@@ -1,0 +1,259 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Raw design tokens (theme-flippable)
+--------------------------------------------------------------------------- */
+:root {
+  /* Warm paper neutrals */
+  --bg: #f7f5f1;
+  --surface: #ffffff;
+  --surface-2: #f2f0ea;
+  --surface-3: #eae7df;
+  --border: #e6e2d8;
+  --border-strong: #d2ccbe;
+  --fg: #1e1b16;
+  --fg-muted: #5f594e;
+  --fg-faint: #7c7568;
+
+  /* Brand (overridable via accent picker) */
+  --brand-300: #ffb08f;
+  --brand-400: #ff8a5e;
+  --brand-500: #ff6b3d;
+  --brand-600: #ee4d14;
+  --brand-700: #c93d0e;
+
+  /* Elevations */
+  --elev-card: 0 1px 2px rgb(30 27 22 / 0.05);
+  --elev-pop: 0 4px 12px rgb(30 27 22 / 0.08), 0 12px 32px rgb(30 27 22 / 0.1);
+  --elev-lift: 0 2px 6px rgb(30 27 22 / 0.07), 0 16px 40px rgb(30 27 22 / 0.12);
+
+  /* Chart palette */
+  --chart-grid: rgb(30 27 22 / 0.07);
+  --chart-1: var(--brand-500);
+  --chart-2: #2ab3a6;
+  --chart-3: #7a5af8;
+  --chart-4: #2e90fa;
+  --chart-5: #f79009;
+}
+
+.dark {
+  --bg: #131110;
+  --surface: #1b1917;
+  --surface-2: #242019;
+  --surface-3: #2d2925;
+  --border: #2b2723;
+  --border-strong: #3e3831;
+  --fg: #f4f1ea;
+  --fg-muted: #a8a093;
+  --fg-faint: #7d766a;
+
+  --brand-300: #ffc2a8;
+  --brand-400: #ff8f63;
+  --brand-500: #ff7449;
+  --brand-600: #f0561f;
+  --brand-700: #d14512;
+
+  --elev-card: 0 1px 2px rgb(0 0 0 / 0.35);
+  --elev-pop: 0 4px 12px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.45);
+  --elev-lift: 0 2px 8px rgb(0 0 0 / 0.4), 0 20px 48px rgb(0 0 0 / 0.5);
+
+  --chart-grid: rgb(244 241 234 / 0.07);
+  --chart-2: #3ccfc0;
+  --chart-3: #9b87ff;
+  --chart-4: #6fb6ff;
+  --chart-5: #fdb022;
+}
+
+/* ---------------------------------------------------------------------------
+   Tailwind theme mapping
+--------------------------------------------------------------------------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+
+  --color-brand-50: #fef4ef;
+  --color-brand-100: #fce5da;
+  --color-brand-200: #fac7b1;
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: #a13312;
+  --color-brand-900: #7f2a10;
+
+  --shadow-card: var(--elev-card);
+  --shadow-pop: var(--elev-pop);
+  --shadow-lift: var(--elev-lift);
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', monospace;
+
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    50%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.82);
+    }
+  }
+}
+
+/* Fixed semantic scales (identical across themes; pair with dark: variants) */
+@theme {
+  --color-success-50: #ecfdf3;
+  --color-success-100: #d3f5e2;
+  --color-success-400: #47cd89;
+  --color-success-500: #17b26a;
+  --color-success-600: #079455;
+  --color-success-700: #067647;
+
+  --color-warning-50: #fffaeb;
+  --color-warning-100: #fef0c7;
+  --color-warning-400: #fdb022;
+  --color-warning-500: #f79009;
+  --color-warning-600: #dc6803;
+  --color-warning-700: #b54708;
+
+  --color-danger-50: #fef3f2;
+  --color-danger-100: #fee4e2;
+  --color-danger-400: #f97066;
+  --color-danger-500: #f04438;
+  --color-danger-600: #d92d20;
+  --color-danger-700: #b42318;
+
+  --color-info-50: #eff8ff;
+  --color-info-400: #84caff;
+  --color-info-500: #2e90fa;
+  --color-info-600: #1570ef;
+  --color-info-700: #175cd3;
+
+  --color-violet-50: #f4f3ff;
+  --color-violet-400: #9b87ff;
+  --color-violet-500: #7a5af8;
+  --color-violet-600: #6938ef;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: 'cv05', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand-500) 25%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+--------------------------------------------------------------------------- */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility skeleton-shimmer {
+  @apply relative overflow-hidden bg-surface-2;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.45),
+    transparent
+  );
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+.dark .skeleton-shimmer::after {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.07),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--chart-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--chart-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
